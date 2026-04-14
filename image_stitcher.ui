@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ImageStitcherWindow</class>
+ <widget class="QMainWindow" name="ImageStitcherWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1064</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>800</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>图像拼接工具</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+        /* 青提月光渐变：淡白绿→浅绿，营造柔和生机感 */
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+    }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="functions" native="true">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>70</y>
+      <width>1031</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="labelMaxFeatures">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(0, 0, 0);</string>
+       </property>
+       <property name="text">
+        <string>特征点数量</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="sliderMaxFeatures">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QSlider::groove:horizontal {
+        border: 1px solid #A1BA80;
+        height: 8px;
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+        margin: 2px 0;
+        border-radius: 4px;
+    }
+    QSlider::handle:horizontal {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, 
+                                    stop:0 rgb(58, 115, 28), 
+                                    stop:1 rgb(54, 150, 78));
+        border: 1px solid #5c5c5c;
+        width: 18px;
+        margin: -2px 0;
+        border-radius: 9px;
+    }</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelMatchThresh">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(0, 0, 0);</string>
+       </property>
+       <property name="text">
+        <string>匹配阈值</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="sliderMatchThresh">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QSlider::groove:horizontal {
+        border: 1px solid #A1BA80;
+        height: 8px;
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+        margin: 2px 0;
+        border-radius: 4px;
+    }
+    QSlider::handle:horizontal {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, 
+                                    stop:0 rgb(58, 115, 28), 
+                                    stop:1 rgb(54, 150, 78));
+        border: 1px solid #5c5c5c;
+        width: 18px;
+        margin: -2px 0;
+        border-radius: 9px;
+    }</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_feature">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(0, 0, 0);</string>
+       </property>
+       <property name="text">
+        <string>特征点算法</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="cb_feature">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">    QComboBox {
+        border: 1px solid #A1BA80;
+        border-radius: 10px;
+        padding: 5px 15px;
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+        color: #335522;
+    }
+    QComboBox::drop-down {
+        subcontrol-origin: padding;
+        subcontrol-position: top right;
+        width: 20px;
+        border-left-width: 1px;
+        border-left-color: #A1BA80;
+        border-left-style: solid;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+    }
+    QComboBox QAbstractItemView {
+        border: 1px solid #A1BA80;
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                    stop:0 #F0F0CE, 
+                                    stop:1 #BACF9F);
+        selection-background-color: #A1BA80;
+        color: #335522;
+    }</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>SIFT</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>ORB</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="Imageshow" native="true">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>110</y>
+      <width>1041</width>
+      <height>681</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <widget class="QLabel" name="lbl_add">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>260</y>
+       <width>1011</width>
+       <height>401</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>楷体</family>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel {
+    background-color: #F0F0CE; /* 淡白绿背景 */
+    border: 2px solid #A1BA80; /* 深绿边框 */
+    border-radius: 10px; /* 圆角 */
+    padding: 5px;
+	color:#000000
+}</string>
+     </property>
+     <property name="text">
+      <string>拼接结果</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="geometry">
+      <rect>
+       <x>9</x>
+       <y>20</y>
+       <width>1021</width>
+       <height>231</height>
+      </rect>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="scrollAreaWidgetContents">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1019</width>
+        <height>229</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QListView" name="list_images">
+         <property name="viewMode">
+          <enum>QListView::ViewMode::IconMode</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="buttongroup" native="true">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>10</y>
+      <width>1051</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>隶书</family>
+      <pointsize>13</pointsize>
+     </font>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="back_main">
+       <property name="font">
+        <font>
+         <family>叶根友毛笔行书2.0版</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    /* 绿草茵茵渐变：浅绿→中绿 */
+    background-color:rgb(255, 255, 127);
+    color: #446633;
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #DFE8B5, 
+                                      stop:1 #C7D9A9);
+}
+QPushButton:disabled {
+    background-color: #D0D9C0;
+    color: #889977;
+}</string>
+       </property>
+       <property name="text">
+        <string>返回主界面</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_add_image">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>13</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+        /* 青提月光渐变：浅绿→深绿 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #BACF9F, 
+                                          stop:1 #A1BA80);
+        color: #335522; /* 暗绿字体，清晰不刺眼 */
+        border-radius: 20px; /* 圆角，柔和风格 */
+        padding: 12px 24px; /* 内边距，按钮更饱满 */
+        border: none; /* 去掉默认边框 */
+    }
+    QPushButton:hover {
+        /* hover时变浅黄绿，增加交互感 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #DFE8B5, 
+                                          stop:1 #BACF9F);
+    }
+    QPushButton:pressed {
+        /* 按下时加深颜色，反馈明确 */
+        background-color: #A1BA80;
+    }</string>
+       </property>
+       <property name="text">
+        <string>添加图像</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_remove_image">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>13</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+        /* 青提月光渐变：浅绿→深绿 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #BACF9F, 
+                                          stop:1 #A1BA80);
+        color: #335522; /* 暗绿字体，清晰不刺眼 */
+        border-radius: 20px; /* 圆角，柔和风格 */
+        padding: 12px 24px; /* 内边距，按钮更饱满 */
+        border: none; /* 去掉默认边框 */
+    }
+    QPushButton:hover {
+        /* hover时变浅黄绿，增加交互感 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #DFE8B5, 
+                                          stop:1 #BACF9F);
+    }
+    QPushButton:pressed {
+        /* 按下时加深颜色，反馈明确 */
+        background-color: #A1BA80;
+    }</string>
+       </property>
+       <property name="text">
+        <string>移除选中图像</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>13</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+        /* 青提月光渐变：浅绿→深绿 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #BACF9F, 
+                                          stop:1 #A1BA80);
+        color: #335522; /* 暗绿字体，清晰不刺眼 */
+        border-radius: 20px; /* 圆角，柔和风格 */
+        padding: 12px 24px; /* 内边距，按钮更饱满 */
+        border: none; /* 去掉默认边框 */
+    }
+    QPushButton:hover {
+        /* hover时变浅黄绿，增加交互感 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #DFE8B5, 
+                                          stop:1 #BACF9F);
+    }
+    QPushButton:pressed {
+        /* 按下时加深颜色，反馈明确 */
+        background-color: #A1BA80;
+    }</string>
+       </property>
+       <property name="text">
+        <string>保存图像</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_reset">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>13</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+        /* 青提月光渐变：浅绿→深绿 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #BACF9F, 
+                                          stop:1 #A1BA80);
+        color: #335522; /* 暗绿字体，清晰不刺眼 */
+        border-radius: 20px; /* 圆角，柔和风格 */
+        padding: 12px 24px; /* 内边距，按钮更饱满 */
+        border: none; /* 去掉默认边框 */
+    }
+    QPushButton:hover {
+        /* hover时变浅黄绿，增加交互感 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #DFE8B5, 
+                                          stop:1 #BACF9F);
+    }
+    QPushButton:pressed {
+        /* 按下时加深颜色，反馈明确 */
+        background-color: #A1BA80;
+    }</string>
+       </property>
+       <property name="text">
+        <string>重置界面</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_stitch">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>13</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+        /* 青提月光渐变：浅绿→深绿 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #BACF9F, 
+                                          stop:1 #A1BA80);
+        color: #335522; /* 暗绿字体，清晰不刺眼 */
+        border-radius: 20px; /* 圆角，柔和风格 */
+        padding: 12px 24px; /* 内边距，按钮更饱满 */
+        border: none; /* 去掉默认边框 */
+    }
+    QPushButton:hover {
+        /* hover时变浅黄绿，增加交互感 */
+        background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                          stop:0 #DFE8B5, 
+                                          stop:1 #BACF9F);
+    }
+    QPushButton:pressed {
+        /* 按下时加深颜色，反馈明确 */
+        background-color: #A1BA80;
+    }</string>
+       </property>
+       <property name="text">
+        <string>执行拼接</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DocScanWindow</class>
+ <widget class="QMainWindow" name="DocScanWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1123</width>
+    <height>821</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>文档扫描识别模块</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    /* 绿草茵茵渐变：深绿→中绿，更沉稳（适配文档识别的专业感） */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 #89a571, 
+                                stop:1 #a2be92);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="widget_buttons" native="true">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>40</y>
+      <width>1111</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_back_beauty">
+       <property name="font">
+        <font>
+         <family>叶根友毛笔行书2.0版</family>
+         <pointsize>11</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+	background-color: rgb(255, 255, 127);
+    color: #000000; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>返回主界面</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_open_doc">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>打开文档图像</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_doc_correct">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>文档校正增强</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_ocr_recognize">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>文字识别</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_acc_test">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>准确率测试</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save_result">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>保存识别结果</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="widget_image" native="true">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>100</y>
+      <width>1101</width>
+      <height>451</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_5">
+     <item>
+      <widget class="QLabel" name="lbl_doc_original">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>原始文档图像</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_doc_processed">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>处理后文档图像</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignCenter</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QTextEdit" name="txt_ocr_result">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>570</y>
+      <width>351</width>
+      <height>231</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTextEdit {
+    background-color: #F0F0CE; /* 淡白绿背景，护眼 */
+    border: 2px solid #A1BA80;
+    border-radius: 8px;
+    padding: 8px;
+    color: #335522;
+}</string>
+    </property>
+    <property name="placeholderText">
+     <string>识别结果显示在这里......</string>
+    </property>
+   </widget>
+   <widget class="QWidget" name="widget_acc_test" native="true">
+    <property name="geometry">
+     <rect>
+      <x>740</x>
+      <y>570</y>
+      <width>181</width>
+      <height>221</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>9</pointsize>
+     </font>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <property name="spacing">
+      <number>5</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="label">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>11</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>标准文本文件：</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_standard_text">
+       <property name="text">
+        <string>无</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="label1">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>11</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>字符准确率：</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_acc_display">
+       <property name="text">
+        <string>--%</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_select_standard">
+       <property name="font">
+        <font>
+         <family>叶根友毛笔行书2.0版</family>
+         <pointsize>11</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+	background-color: rgb(255, 255, 127);
+    color: #000000; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>选择文件</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLabel" name="lbl_status">
+    <property name="geometry">
+     <rect>
+      <x>18</x>
+      <y>9</y>
+      <width>1101</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>-1</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    color: #F0F0CE; /* 淡白绿字体，适配深绿背景 */
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px;
+}</string>
+    </property>
+    <property name="text">
+     <string>就绪 - 请先打开文档图像</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QWidget" name="widget_video_ocr" native="true">
+    <property name="geometry">
+     <rect>
+      <x>930</x>
+      <y>570</y>
+      <width>171</width>
+      <height>131</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_start_video_ocr">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>打开视频 OCR</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_stop_video_ocr">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>关闭视频OCR</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="widget_table" native="true">
+    <property name="geometry">
+     <rect>
+      <x>930</x>
+      <y>710</y>
+      <width>171</width>
+      <height>91</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_3">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_extract_table_text">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>提取表格文字</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_detect_table">
+       <property name="font">
+        <font>
+         <family>隶书</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #a2be92, 
+                                      stop:1 #5d7851); /* 中绿→暗绿渐变 */
+    color: #F0F0CE; /* 淡白绿字体，对比清晰 */
+    border-radius: 15px;
+    padding: 6px 12px;
+    border: none;
+}
+QPushButton:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #C7D9A9, 
+                                      stop:1 #a2be92);
+}</string>
+       </property>
+       <property name="text">
+        <string>检测表格区域</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QTextEdit" name="txt_table_result">
+    <property name="geometry">
+     <rect>
+      <x>390</x>
+      <y>570</y>
+      <width>341</width>
+      <height>231</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>11</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTextEdit {
+    background-color: #F0F0CE; /* 淡白绿背景，护眼 */
+    border: 2px solid #A1BA80;
+    border-radius: 8px;
+    padding: 8px;
+    color: #335522;
+}</string>
+    </property>
+    <property name="placeholderText">
+     <string>表格文字提取结果（按行列显示）...</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

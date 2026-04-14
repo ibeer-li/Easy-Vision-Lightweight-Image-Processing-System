@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainInterface</class>
+ <widget class="QMainWindow" name="MainInterface">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>793</width>
+    <height>510</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>“智图”多功能图像处理系统设计与实现</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>icon/哈喽.png</normaloff>icon/哈喽.png</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    /* 青提月光渐变：淡白绿→浅绿，营造柔和生机感 */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 #F0F0CE, 
+                                stop:1 #BACF9F);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>60</y>
+      <width>781</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>华文行楷</family>
+      <pointsize>24</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+color:#000000
+}</string>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;欢迎来到&lt;br/&gt;“智图”多功能图像处理系统&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QWidget" name="widget_main" native="true">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>160</y>
+      <width>321</width>
+      <height>301</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>楷体</family>
+      <pointsize>14</pointsize>
+     </font>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <property name="spacing">
+      <number>30</number>
+     </property>
+     <property name="leftMargin">
+      <number>50</number>
+     </property>
+     <property name="topMargin">
+      <number>30</number>
+     </property>
+     <property name="rightMargin">
+      <number>50</number>
+     </property>
+     <property name="bottomMargin">
+      <number>50</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_go_beauty">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>14</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    /* 青提月光渐变：浅绿→深绿 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #BACF9F, 
+                                      stop:1 #A1BA80);
+    color: #335522; /* 暗绿字体，清晰不刺眼 */
+    border-radius: 20px; /* 圆角，柔和风格 */
+    padding: 12px 24px; /* 内边距，按钮更饱满 */
+    border: none; /* 去掉默认边框 */
+}
+QPushButton:hover {
+    /* hover时变浅黄绿，增加交互感 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #DFE8B5, 
+                                      stop:1 #BACF9F);
+}
+QPushButton:pressed {
+    /* 按下时加深颜色，反馈明确 */
+    background-color: #A1BA80;
+}</string>
+       </property>
+       <property name="text">
+        <string>智能美颜模块</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_go_docscan">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>14</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    /* 青提月光渐变：浅绿→深绿 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #BACF9F, 
+                                      stop:1 #A1BA80);
+    color: #335522; /* 暗绿字体，清晰不刺眼 */
+    border-radius: 20px; /* 圆角，柔和风格 */
+    padding: 12px 24px; /* 内边距，按钮更饱满 */
+    border: none; /* 去掉默认边框 */
+}
+QPushButton:hover {
+    /* hover时变浅黄绿，增加交互感 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #DFE8B5, 
+                                      stop:1 #BACF9F);
+}
+QPushButton:pressed {
+    /* 按下时加深颜色，反馈明确 */
+    background-color: #A1BA80;
+}</string>
+       </property>
+       <property name="text">
+        <string>文档识别模块</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_go_joint">
+       <property name="font">
+        <font>
+         <family>楷体</family>
+         <pointsize>14</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    /* 青提月光渐变：浅绿→深绿 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #BACF9F, 
+                                      stop:1 #A1BA80);
+    color: #335522; /* 暗绿字体，清晰不刺眼 */
+    border-radius: 20px; /* 圆角，柔和风格 */
+    padding: 12px 24px; /* 内边距，按钮更饱满 */
+    border: none; /* 去掉默认边框 */
+}
+QPushButton:hover {
+    /* hover时变浅黄绿，增加交互感 */
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, 
+                                      stop:0 #DFE8B5, 
+                                      stop:1 #BACF9F);
+}
+QPushButton:pressed {
+    /* 按下时加深颜色，反馈明确 */
+    background-color: #A1BA80;
+}</string>
+       </property>
+       <property name="text">
+        <string>图像拼接系统</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
